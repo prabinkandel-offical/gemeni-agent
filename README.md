@@ -65,26 +65,9 @@ To use **"Hey Ultron"**, train a custom openWakeWord model (see the openWakeWord
 training notebook) and set `JARVIS_WAKEWORD_MODEL=/path/to/hey_ultron.onnx`. Set
 `JARVIS_NAME=Ultron` to change its name.
 
-### iPhone server
-```bash
-export JARVIS_TOKEN=$(python3 -c "import secrets; print(secrets.token_urlsafe(24))")
-echo $JARVIS_TOKEN        # you'll paste this into the Shortcut
-python -m jarvis.server   # listens on port 8765
-```
-Find your Mac's address: System Settings → Wi-Fi → Details → IP address (e.g. `192.168.1.20`).
-To use it **away from home**, install Tailscale (free) on the Mac and the iPhone and use the Mac's
-Tailscale address. Don't expose the port to the open internet.
-
-### iPhone Siri Shortcut
-In the **Shortcuts** app, tap **+** and name the shortcut **Jarvis**. Add these actions in order:
-1. **Dictate Text**
-2. **Get Contents of URL**: URL `http://<MAC-IP>:8765/command`, Method **POST**,
-   Headers: `X-Jarvis-Token` = your token, Request Body **JSON**: key `text` = *Dictated Text*
-3. **Get Dictionary Value**: key `reply` from *Contents of URL*, then **Speak Text** with it
-4. **Get Dictionary Value**: key `open_url` from *Contents of URL*
-5. **If** *Dictionary Value* **has any value**, then **Open URLs** with *Dictionary Value*
-
-Now say **"Hey Siri, Jarvis"**, then your command.
+### iPhone (start here)
+**Follow [docs/IPHONE.md](docs/IPHONE.md).** In short: double-click `start-jarvis-for-iphone.command`
+on the Mac (it prints the URL and token), test from iPhone Safari, then build the 7-step Shortcut.
 
 ## Next stages (need your input first)
 - **Trading (MetaTrader 5):** the official MT5 Python library runs on Windows only. The plan is news +

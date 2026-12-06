@@ -84,6 +84,19 @@ def test_server_requires_token(tmp_path):
     assert r.status_code == 200 and r.json()["reply"] == "hi"
 
 
+def test_test_page_and_token_file(tmp_path, monkeypatch):
+    from jarvis.server import load_or_create_token
+
+    monkeypatch.delenv("JARVIS_TOKEN", raising=False)
+    monkeypatch.setenv("JARVIS_HOME", str(tmp_path))
+    tok = load_or_create_token()
+    assert len(tok) > 20 and load_or_create_token() == tok  # same token after restart
+    assert oct((tmp_path / "token").stat().st_mode)[-3:] == "600"
+    j, _ = make(tmp_path, resp("hi"))
+    page = TestClient(create_app(jarvis=j, token=tok)).get("/")
+    assert page.status_code == 200 and "Jarvis connection test" in page.text and tok not in page.text
+
+
 def test_unknown_provider(monkeypatch):
     from jarvis.llm import make_provider
 
