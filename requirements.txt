@@ -1,0 +1,11 @@
+# Brain (install the one you use; both is fine)
+google-genai
+anthropic
+# iPhone server
+fastapi
+uvicorn
+# Mac voice (only needed for mac_listener voice mode)
+openwakeword
+faster-whisper
+sounddevice
+numpy
